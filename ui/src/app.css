@@ -1,0 +1,75 @@
+/* Style commun aux logiciels Pocket : aplats, filets fins, titres en Archivo Black, texte en Inter.
+   Pocket Mail est bleu, Pocket Torrent violet, Pocket Tools orange. */
+:root {
+  color-scheme: dark;
+  --bg: #050507; --surface: #0c0c10; --surface-2: #15151b; --surface-3: #1e1e26; --input: #09090d;
+  --line: #19191f; --border: #25252d; --border-strong: #34343e;
+  --text: #f4f4f7; --text-muted: #9b9baa; --text-dim: #7d7d8c;
+  --accent: #d9480f; --accent-hover: #bb3d0c; --accent-text: #ffa57d;
+  --accent-soft: rgba(255, 112, 50, 0.13); --accent-line: rgba(255, 112, 50, 0.45);
+  --success: #3ddc97; --warning: #f5b83d; --danger: #f87171; --danger-bg: #e5484d; --danger-soft: rgba(248, 113, 113, 0.12);
+  --shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+  --radius-sm: 5px; --radius: 7px; --radius-lg: 11px;
+  --font: 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, monospace;
+  --display: 'Archivo Black', 'Inter Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --duration: 160ms;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fff; --surface: #fafafc; --surface-2: #f1f1f5; --surface-3: #e7e7ee; --input: #fff;
+  --line: #ededf2; --border: #e1e1e8; --border-strong: #cfcfd8;
+  --text: #111118; --text-muted: #5b5b6a; --text-dim: #6f6f7d;
+  --accent: #c2410c; --accent-hover: #9a3412; --accent-text: #9a3412;
+  --accent-soft: rgba(194, 65, 12, 0.09); --accent-line: rgba(194, 65, 12, 0.4);
+  --success: #13703a; --warning: #8a5300; --danger: #b91c1c; --danger-bg: #dc2626; --danger-soft: rgba(220, 38, 38, 0.08);
+  --shadow: 0 12px 32px rgb(20 20 40 / 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+html { overscroll-behavior: none; }
+body { margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 400 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; user-select: none; }
+.selectable { user-select: text; }
+h1, h2, h3, p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+::selection { background: var(--accent); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--border-strong) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent) padding-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eyebrow { font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.muted { color: var(--text-muted); }
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); }
+.dot.ok { background: var(--success); }
+.dot.warn { background: var(--warning); }
+.dot.bad { background: var(--danger); }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 15px; border: 1px solid transparent; border-radius: var(--radius); background: transparent; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn.ghost { border-color: var(--border-strong); }
+.btn.ghost:hover:not(:disabled) { background: var(--surface-2); border-color: var(--accent-line); }
+.btn.danger { border-color: var(--border-strong); color: var(--danger); }
+.btn.danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); }
+.btn.sm { min-height: 30px; padding: 0 11px; font-size: 12.5px; gap: 6px; }
+.icon-btn { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: var(--radius); background: transparent; color: var(--text-muted); cursor: pointer; transition: background var(--duration) var(--ease), color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+.icon-btn:hover:not(:disabled) { background: var(--surface-3); color: var(--accent-text); }
+.icon-btn:active:not(:disabled) { transform: scale(0.92); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.icon-btn.on { color: var(--accent-text); background: var(--accent-soft); }
+.icon-btn.danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
