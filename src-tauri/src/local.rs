@@ -46,10 +46,11 @@ pub fn installed(app: &App) -> Option<Installed> {
 }
 
 impl Installed {
-    /// Windows interdit d'écrire dans un programme en cours d'exécution.
+    /// Windows interdit d'écrire dans un programme en cours d'exécution. L'accès doit être complet :
+    /// un simple ajout en fin de fichier (`append`) lui échappe. Rien n'est écrit.
     pub fn running(&self) -> bool {
         std::fs::OpenOptions::new()
-            .append(true)
+            .write(true)
             .open(&self.exe)
             .is_err()
     }
@@ -155,6 +156,11 @@ mod tests {
             assert!(!first.running());
             let mut child = std::process::Command::new(&first.exe).spawn().unwrap();
             tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+            assert!(
+                child.try_wait().unwrap().is_none(),
+                "{} s'est fermé",
+                app.name
+            );
             assert!(first.running());
             child.kill().unwrap();
             child.wait().unwrap();
