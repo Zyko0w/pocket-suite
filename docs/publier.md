@@ -18,6 +18,8 @@ Elle prouve qu'une mise à jour vient de vous. **Perdue, elle empêche toute mis
 | Secrets | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | son mot de passe |
 | Variables | `POCKETTOOLS_UPDATE_PUBKEY` | clé publique (`.pub`) |
 
+Le numéro de version est signé avec l'installateur, et le launcher le vérifie : pour signer à la main, ajoutez `--app-version` à `tauri signer sign`.
+
 ## Ajouter un logiciel
 
 Ajoutez-le dans `src-tauri/src/catalog.rs`, avec sa clé publique, et son dessin dans `ui/src/Mark.svelte`. Il doit être publié comme Pocket Mail : installateur NSIS de Tauri pour l'utilisateur courant, `latest.json` et signature dans les versions GitHub.

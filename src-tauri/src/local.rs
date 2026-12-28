@@ -72,6 +72,21 @@ impl Installed {
     }
 }
 
+/// Attend la fin du programme ; bloqué au-delà de `wait`, il est arrêté (`None`). Laissé en vie, il
+/// gênerait l'essai suivant.
+async fn finish(
+    mut child: tokio::process::Child,
+    wait: std::time::Duration,
+) -> std::io::Result<Option<std::process::ExitStatus>> {
+    match tokio::time::timeout(wait, child.wait()).await {
+        Ok(status) => status.map(Some),
+        Err(_) => {
+            child.kill().await?;
+            Ok(None)
+        }
+    }
+}
+
 /// Lance l'installateur sans fenêtre et attend sa fin.
 pub async fn install(app: &App, data: &[u8], update: bool) -> Result<()> {
     let failed = |e: std::io::Error| Error::new(format!("Installation impossible : {e}"));
@@ -89,11 +104,11 @@ pub async fn install(app: &App, data: &[u8], update: bool) -> Result<()> {
         if update {
             c.arg("/UPDATE");
         }
-        let wait = std::time::Duration::from_secs(600);
-        let status = tokio::time::timeout(wait, c.status())
+        let child = c.spawn().map_err(failed)?;
+        let status = finish(child, std::time::Duration::from_secs(600))
             .await
-            .map_err(|_| Error::new("L'installation ne répond plus."))?
-            .map_err(failed)?;
+            .map_err(failed)?
+            .ok_or_else(|| Error::new("L'installation ne répondait plus : elle a été arrêtée."))?;
         status
             .success()
             .then_some(())
@@ -108,6 +123,25 @@ pub async fn install(app: &App, data: &[u8], update: bool) -> Result<()> {
 #[expect(clippy::unwrap_used, reason = "tests")]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn a_stuck_installer_is_stopped() {
+        use std::time::Duration;
+        let run = |seconds: &str| {
+            tokio::process::Command::new("ping")
+                .args(["-n", seconds, "127.0.0.1"])
+                .stdout(std::process::Stdio::null())
+                .spawn()
+                .unwrap()
+        };
+        let done = finish(run("1"), Duration::from_secs(20)).await.unwrap();
+        assert!(done.unwrap().success());
+        let start = std::time::Instant::now();
+        let stuck = finish(run("60"), Duration::from_millis(300)).await;
+        assert!(stuck.unwrap().is_none());
+        // `kill` attend la fin réelle du programme.
+        assert!(start.elapsed() < Duration::from_secs(20));
+    }
 
     #[test]
     fn registry_values_are_checked() {

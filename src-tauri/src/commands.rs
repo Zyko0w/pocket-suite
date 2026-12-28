@@ -10,6 +10,7 @@ use serde::Serialize;
 use tauri::{AppHandle, Emitter, State};
 use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_updater::UpdaterExt;
+use tokio::sync::watch;
 use url::Url;
 
 use crate::{
@@ -28,7 +29,21 @@ pub struct Tools {
     counts: tokio::sync::Mutex<HashMap<&'static str, u64>>,
     /// Une installation à la fois.
     busy: tokio::sync::Mutex<()>,
-    stop: tokio::sync::Notify,
+    /// Change à chaque « Annuler ». Toute installation demandée avant l'entend, même si elle
+    /// n'en est pas encore au téléchargement.
+    stop: watch::Sender<()>,
+}
+
+/// Fait le travail, sauf si « Annuler » est cliqué avant la fin (message d'erreur vide).
+async fn unless_cancelled<T>(
+    stop: &mut watch::Receiver<()>,
+    work: impl Future<Output = Result<T>>,
+) -> Result<T> {
+    tokio::select! {
+        biased;
+        _ = stop.changed() => Err(Error::new("")),
+        done = work => done,
+    }
 }
 
 pub fn client() -> Result<reqwest::Client> {
@@ -46,7 +61,7 @@ impl Tools {
             http: client()?,
             counts: tokio::sync::Mutex::default(),
             busy: tokio::sync::Mutex::new(()),
-            stop: tokio::sync::Notify::new(),
+            stop: watch::Sender::new(()),
         })
     }
 }
@@ -106,16 +121,17 @@ struct Progress {
 /// Arrête le téléchargement en cours. Une installation commencée va à son terme.
 #[tauri::command]
 pub fn cancel(tools: State<'_, Tools>) {
-    tools.stop.notify_waiters();
+    tools.stop.send_replace(());
 }
 
 /// Installe ou met à jour. Renvoie la version en place. Message d'erreur vide : annulé.
 #[tauri::command]
 pub async fn install(handle: AppHandle, tools: State<'_, Tools>, id: String) -> Result<String> {
     let app = known(&id)?;
+    let mut stop = tools.stop.subscribe();
     let _one = tools.busy.lock().await;
     let before = local::installed(app);
-    let release = release::latest(&tools.http, app).await?;
+    let release = unless_cancelled(&mut stop, release::latest(&tools.http, app)).await?;
     if let Some(i) = &before {
         if !release::newer(&release.version, &i.version) {
             return Ok(i.version.clone());
@@ -145,10 +161,7 @@ pub async fn install(handle: AppHandle, tools: State<'_, Tools>, id: String) -> 
             tell(done, total, false);
         }
     });
-    let data = tokio::select! {
-        data = download => data?,
-        () = tools.stop.notified() => return Err(Error::new("")),
-    };
+    let data = unless_cancelled(&mut stop, download).await?;
     tell(data.len(), data.len(), true);
     local::install(app, &data, before.is_some()).await?;
     let now = present(app)
@@ -216,4 +229,25 @@ pub async fn install_self(handle: AppHandle, tools: State<'_, Tools>) -> Result<
         handle.restart();
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn cancel_is_heard_at_any_moment() {
+        let cancel = watch::Sender::new(());
+        let mut stop = cancel.subscribe();
+        // Rien d'annulé : le travail se fait.
+        let done = unless_cancelled(&mut stop, async { Ok(1) }).await;
+        assert!(matches!(done, Ok(1)));
+        // Cliqué entre deux étapes, quand personne n'écoute : la suivante ne commence pas.
+        cancel.send_replace(());
+        let next = unless_cancelled(&mut stop, async { Ok(2) }).await;
+        assert!(next.is_err());
+        // Une installation demandée ensuite n'est pas concernée.
+        let later = unless_cancelled(&mut cancel.subscribe(), async { Ok(3) }).await;
+        assert!(matches!(later, Ok(3)));
+    }
 }
