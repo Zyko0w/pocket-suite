@@ -1,8 +1,9 @@
 # Nouveautés
 
-## À venir
+## 0.3.0
 
-- Pocket Launcher sur Android : installe et met à jour les applications Pocket du téléphone.
+- Pocket Calendar rejoint le launcher, sur Windows et sur Android.
+- Pocket Launcher sur Android : installe et met à jour Pocket Mail, Pocket Torrent et Pocket Calendar.
 
 ## 0.2.0
 

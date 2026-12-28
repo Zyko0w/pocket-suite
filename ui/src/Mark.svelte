@@ -1,6 +1,6 @@
 <script lang="ts">
   let { id, size = 52 }: { id: string, size?: number } = $props()
-  const COLORS: Record<string, string> = { mail: '#2f6af5', torrent: '#8b5cf6', tools: '#d9480f' }
+  const COLORS: Record<string, string> = { mail: '#2f6af5', torrent: '#8b5cf6', calendar: '#0b8457', tools: '#d9480f' }
   const color = $derived(COLORS[id] ?? '#6b7280')
 </script>
 
@@ -13,8 +13,10 @@
       <path d="M308 640L486 776Q512 794 538 776L716 640" stroke-width="18" stroke-dasharray="34 30" opacity="0.55" />
       <path d="M340 392L476 510Q512 540 548 510L684 392" stroke-width="68" />
     {:else}
-      <path d="M308 {id === 'tools' ? 340 : 352}H716" stroke-width="18" stroke-dasharray="34 30" opacity="0.55" />
+      {#if id === 'calendar'}<path d="M396 232V312M628 232V312" stroke-width="92" /><path d="M396 232V312M628 232V312" stroke="#fff" stroke-width="44" />{/if}
+      <path d="M308 {id === 'tools' ? 340 : id === 'calendar' ? 408 : 352}H716" stroke-width="18" stroke-dasharray="34 30" opacity="0.55" />
       {#if id === 'torrent'}<path d="M512 432V632M420 548L512 640L604 548" stroke-width="68" />{/if}
+      {#if id === 'calendar'}<path d="M412 564L486 638L616 504" stroke-width="68" />{/if}
     {/if}
   </g>
   {#if id === 'tools'}

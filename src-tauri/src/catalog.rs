@@ -36,6 +36,14 @@ pub const APPS: &[App] = &[
         former: Some("Zyko0w/pocket-torrent-releases"),
         key: "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZDQjVEMTVGMjU5ODczNUQKUldSZGM1Z2xYOUcxL0owaFpQM1BBcE4ydTM3MUxiaGdpOGtQTTJ3RFovNmNhaW5TbUhtYUtzaloK",
     },
+    App {
+        id: "calendar",
+        name: "Pocket Calendar",
+        tagline: "Agenda et alarmes, sur PC et téléphone.",
+        repo: "Zyko0w/pocket-calendar",
+        former: None,
+        key: "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ3NkM0N0FFMzBFNTA5NDUKUldSRkNlVXdya2RzUjZnbThZclpLTXBtTDFTNnB5Mk1WWUhDMWViS3NEZU42R2F1dC9CdFhzWkcK",
+    },
 ];
 
 pub fn find(id: &str) -> Option<&'static App> {
