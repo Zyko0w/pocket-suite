@@ -57,7 +57,7 @@ jobs:
           $cle = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
           $menu = [Environment]::GetFolderPath('Programs')
           $bureau = [Environment]::GetFolderPath('Desktop')
-          Invoke-WebRequest 'https://github.com/Zyko0w/pocket-tools/releases/download/v0.1.0/PocketTools_0.1.0_x64-setup.exe' -OutFile ancien.exe
+          Invoke-WebRequest 'https://github.com/Zyko0w/pocket-suite/releases/download/v0.1.0/PocketTools_0.1.0_x64-setup.exe' -OutFile ancien.exe
           Start-Process ./ancien.exe -ArgumentList '/S' -Wait
           if (-not (Test-Path "$cle\Pocket Tools")) { throw "l'ancienne version ne s'est pas installée" }
           $avait = Test-Path "$bureau\Pocket Tools.lnk"

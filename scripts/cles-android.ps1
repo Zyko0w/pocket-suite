@@ -3,7 +3,7 @@
 # Peut être relancé sans risque : une clé déjà créée est réutilisée, jamais remplacée.
 $ErrorActionPreference = 'Stop'
 $apps = @(
-    @{ nom = 'pocketlauncher'; depot = 'Zyko0w/pocket-tools' }
+    @{ nom = 'pocketlauncher'; depot = 'Zyko0w/pocket-suite' }
     @{ nom = 'pockettorrent'; depot = 'Zyko0w/pocket-torrent' }
     @{ nom = 'pocketcalendar'; depot = 'Zyko0w/pocket-calendar' }
 )

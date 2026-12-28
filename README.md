@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Zyko0w/pocket-tools/releases"><img src="docs/images/bouton-windows.png" width="250" alt="Télécharger pour Windows"></a>
+  <a href="https://github.com/Zyko0w/pocket-suite/releases"><img src="docs/images/bouton-windows.png" width="250" alt="Télécharger pour Windows"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Zyko0w/pocket-tools/releases">Toutes les versions</a> · <a href="NOUVEAUTES.md">Nouveautés</a> · <a href="#installer">Installer</a> · <a href="#sécurité">Sécurité</a>
+  <a href="https://github.com/Zyko0w/pocket-suite/releases">Toutes les versions</a> · <a href="NOUVEAUTES.md">Nouveautés</a> · <a href="#installer">Installer</a> · <a href="#sécurité">Sécurité</a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ Chaque logiciel marche et se met à jour sans Pocket Launcher. Le désinstaller 
 
 ## Installer
 
-1. Ouvrez la page des [versions](https://github.com/Zyko0w/pocket-tools/releases) et prenez le fichier `.exe` de la plus récente.
+1. Ouvrez la page des [versions](https://github.com/Zyko0w/pocket-suite/releases) et prenez le fichier `.exe` de la plus récente.
 2. Lancez-le. Si SmartScreen s'affiche : *Informations complémentaires*, puis *Exécuter quand même*.
 
 Windows 10 ou 11, 64 bits.

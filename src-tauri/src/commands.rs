@@ -19,7 +19,7 @@ use crate::{
     local, release,
 };
 
-const PAGE: &str = "https://github.com/Zyko0w/pocket-tools";
+const PAGE: &str = "https://github.com/Zyko0w/pocket-suite";
 /// Clé publique du launcher, fixée à la compilation. Absente : pas de mise à jour.
 const KEY: Option<&str> = option_env!("POCKETTOOLS_UPDATE_PUBKEY");
 

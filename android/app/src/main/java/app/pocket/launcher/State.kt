@@ -33,7 +33,7 @@ enum class Status { Absent, Late, Ready, Foreign }
 
 class State(private val context: Context, private val source: Source = Source(), private val scope: CoroutineScope = MainScope()) {
     /** Le launcher lui-même : même certificat que celui déjà installé. */
-    val self = Program("Pocket Launcher", "", "Zyko0w/pocket-tools", context.packageName, context.ownCert(), androidx.compose.ui.graphics.Color(0xFFD9480F), LAUNCHER)
+    val self = Program("Pocket Launcher", "", "Zyko0w/pocket-suite", context.packageName, context.ownCert(), androidx.compose.ui.graphics.Color(0xFFD9480F), LAUNCHER)
 
     val installed = mutableStateMapOf<String, Installed>()
     val latest = mutableStateMapOf<String, Release>()

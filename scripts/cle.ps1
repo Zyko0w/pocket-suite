@@ -1,7 +1,7 @@
 ﻿# Pocket Launcher : crée la clé de signature, la donne à GitHub et lance la publication.
 # Peut être relancé sans risque : une clé déjà créée est réutilisée, jamais remplacée.
 $ErrorActionPreference = 'Stop'
-$repo = 'Zyko0w/pocket-tools'
+$repo = 'Zyko0w/pocket-suite'
 $dir = Join-Path $HOME '.tauri/pocket-tools'
 
 function Verifie($quoi) { if ($LASTEXITCODE -ne 0) { throw "Echec : $quoi" } }
