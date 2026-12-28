@@ -64,7 +64,7 @@ fn main() {
         ])
         .run(tauri::generate_context!());
     if let Err(e) = app {
-        eprintln!("Pocket Tools n'a pas pu démarrer : {e}");
+        eprintln!("Pocket Launcher n'a pas pu démarrer : {e}");
         std::process::exit(1);
     }
 }

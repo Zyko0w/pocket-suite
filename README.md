@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo.png" width="120" alt="Logo Pocket Tools">
+  <img src="docs/images/logo.png" width="120" alt="Logo Pocket Launcher">
 </p>
 
-<h1 align="center">Pocket Tools</h1>
+<h1 align="center">Pocket Launcher</h1>
 
 <p align="center">
   Tous les logiciels Pocket au même endroit.<br>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/banniere.jpg" alt="Pocket Tools sur Windows">
+  <img src="docs/images/banniere.jpg" alt="Pocket Launcher sur Windows">
 </p>
 
 ## Les logiciels
@@ -38,7 +38,7 @@ Les nouvelles versions s'affichent avec leurs nouveautés. Mettez à jour un log
 
 ### Facultatif
 
-Chaque logiciel marche et se met à jour sans Pocket Tools. Le désinstaller ne touche à aucun autre.
+Chaque logiciel marche et se met à jour sans Pocket Launcher. Le désinstaller ne touche à aucun autre.
 
 ## Installer
 

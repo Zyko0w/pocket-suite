@@ -1,4 +1,4 @@
-﻿# Pocket Tools : crée la clé de signature, la donne à GitHub et lance la publication.
+﻿# Pocket Launcher : crée la clé de signature, la donne à GitHub et lance la publication.
 # Peut être relancé sans risque : une clé déjà créée est réutilisée, jamais remplacée.
 $ErrorActionPreference = 'Stop'
 $repo = 'Zyko0w/pocket-tools'

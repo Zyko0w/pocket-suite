@@ -1,5 +1,5 @@
 [package]
-name = "pocket-tools"
+name = "pocket-launcher"
 description = "Installe et met à jour les logiciels Pocket"
 version = "0.1.0"
 edition = "2024"

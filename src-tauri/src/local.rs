@@ -94,7 +94,7 @@ pub async fn install(app: &App, data: &[u8], update: bool) -> Result<()> {
     let nonce = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| d.as_nanos());
-    let dir = std::env::temp_dir().join(format!("PocketTools-{}-{nonce}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("PocketLauncher-{}-{nonce}", std::process::id()));
     tokio::fs::create_dir(&dir).await.map_err(failed)?;
     let setup = dir.join(format!("{}-setup.exe", app.id));
     let done = async {
@@ -218,7 +218,7 @@ mod tests {
                         .unwrap()
                         .file_name()
                         .to_string_lossy()
-                        .starts_with("PocketTools-")
+                        .starts_with("PocketLauncher-")
                 })
                 .count()
         };

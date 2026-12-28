@@ -225,6 +225,67 @@ mod tests {
         }
     }
 
+    /// Réponses piégées ou abîmées au hasard : jamais de plantage, et rien n'est accepté hors du dépôt.
+    #[test]
+    fn hostile_descriptions_are_harmless() {
+        let mail = find("mail").unwrap();
+        let base = "https://github.com/Zyko0w/pocketmail/releases/download/v1.2.3/";
+        let good = info(&format!("{base}PocketMail_1.2.3_x64-setup.exe"), "1.2.3");
+        for url in [
+            format!("{base}%2e%2e/%2e%2e/a.exe"),
+            format!("{base}..\\\\a.exe"),
+            format!("{base}a.exe#.exe"),
+            format!("{base}a\u{202e}exe.exe"),
+            "https://github.com@pirate.example/Zyko0w/pocketmail/releases/download/v1.2.3/a.exe"
+                .into(),
+            "https://github.com.pirate.example/Zyko0w/pocketmail/releases/download/v1.2.3/a.exe"
+                .into(),
+            "file:///C:/Windows/System32/calc.exe".into(),
+        ] {
+            assert!(read(&info(&url, "1.2.3"), mail).is_none(), "{url}");
+        }
+        for version in [
+            "../1.2.3",
+            "1.2.3/../../v9.9.9",
+            "4294967296.0.0",
+            "-1.0.0",
+            "1.2.3\\u0000",
+        ] {
+            assert!(
+                read(&info(&format!("{base}a.exe"), version), mail).is_none(),
+                "{version}"
+            );
+        }
+        assert!(read(&[b"[".repeat(500_000), b"{".repeat(9)].concat(), mail).is_none());
+        let mut x = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = move || {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            x as usize
+        };
+        for _ in 0..20_000 {
+            let mut raw = good.clone();
+            for _ in 0..=next() % 4 {
+                let at = next() % raw.len();
+                match next() % 3 {
+                    0 => raw[at] = next() as u8,
+                    1 => drop(raw.remove(at)),
+                    _ => raw.insert(at, b"\"\\/.:{}[],\0\xff"[next() % 12]),
+                }
+            }
+            if let Some(r) = read(&raw, mail) {
+                assert!(
+                    r.url
+                        .starts_with("https://github.com/Zyko0w/pocketmail/releases/download/v")
+                );
+                // Rien de ce qui passe ici n'a de signature valable.
+                assert!(verify(b"programme", mail, &r).is_err());
+            }
+            let _ = count(&raw);
+        }
+    }
+
     #[test]
     fn only_applications_are_counted() {
         let raw = br#"[{"assets":[{"name":"a.exe","download_count":5},{"name":"a.exe.sig","download_count":9},{"name":"latest.json","download_count":90}]},{"assets":[{"name":"a.apk","download_count":2}]},{"assets":[]}]"#;
@@ -272,6 +333,15 @@ mod tests {
                 };
                 assert!(verify(&data, &disguised, &r).is_err());
             }
+            // Vraie signature, dont le commentaire signé annonce une autre version.
+            let text = String::from_utf8(BASE64_STANDARD.decode(&r.signature).unwrap()).unwrap();
+            let forged = Release {
+                version: "99.0.0".into(),
+                signature: BASE64_STANDARD.encode(text.replace(&r.version, "99.0.0")),
+                ..r.clone()
+            };
+            assert_ne!(forged.signature, r.signature);
+            assert!(verify(&data, app, &forged).is_err());
             data[1000] ^= 1;
             assert!(verify(&data, app, &r).is_err());
         }

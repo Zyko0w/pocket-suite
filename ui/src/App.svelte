@@ -67,7 +67,7 @@
 <svelte:window onfocus={() => { if (!busy) void reload() }} />
 
 <header>
-  <div class="brand"><Mark id="tools" size={30} /><span>Pocket<b>.</b>Tools</span></div>
+  <div class="brand"><Mark id="tools" size={30} /><span>Pocket<b>.</b>Launcher</span></div>
   {#if late.length > 1}<button type="button" class="btn sm primary" disabled={busy} onclick={installAll}><Icon name="download" /> Tout mettre à jour</button>{/if}
   <button type="button" class="icon-btn" title="Chercher des mises à jour" aria-label="Chercher des mises à jour" disabled={checking || busy} onclick={check}><span class={{ spin: checking }}><Icon name="arrowClockwise" size={18} /></span></button>
   <button type="button" class="icon-btn" title="Page du projet" aria-label="Page du projet" onclick={() => api.page(null)}><Icon name="github" size={18} /></button>
@@ -75,7 +75,7 @@
 
 <main>
   {#if self}
-    <p class="note"><Icon name="download" /> <span>Pocket Tools {self} est disponible.</span>
+    <p class="note"><Icon name="download" /> <span>Pocket Launcher {self} est disponible.</span>
       <button type="button" class="btn sm ghost" disabled={busy || updating} onclick={updateSelf}>{updating ? 'Mise à jour…' : 'Mettre à jour'}</button></p>
   {/if}
   {#if offline}<p class="note bad" role="alert"><Icon name="warning" /> <span>{offline}</span> <button type="button" class="btn sm ghost" disabled={checking} onclick={check}>Réessayer</button></p>{/if}

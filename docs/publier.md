@@ -20,6 +20,10 @@ Elle prouve qu'une mise à jour vient de vous. **Perdue, elle empêche toute mis
 
 Le numéro de version est signé avec l'installateur, et le launcher le vérifie : pour signer à la main, ajoutez `--app-version` à `tauri signer sign`.
 
+## L'ancien nom
+
+Pocket Launcher s'appelait Pocket Tools jusqu'à la 0.1.0. Ne renommez pas ce qui sert à retrouver l'existant : l'identifiant `app.pocket.tools`, la variable `POCKETTOOLS_UPDATE_PUBKEY` et le dossier de la clé. `src-tauri/installateur.nsh` retire l'ancien logiciel à la mise à jour.
+
 ## Ajouter un logiciel
 
 Ajoutez-le dans `src-tauri/src/catalog.rs`, avec sa clé publique, et son dessin dans `ui/src/Mark.svelte`. Il doit être publié comme Pocket Mail : installateur NSIS de Tauri pour l'utilisateur courant, `latest.json` et signature dans les versions GitHub.

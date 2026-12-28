@@ -49,13 +49,36 @@ jobs:
         run: npx tauri build -- --locked
         env:
           POCKETTOOLS_UPDATE_PUBKEY: ${{ vars.POCKETTOOLS_UPDATE_PUBKEY }}
+      # L'ancien Pocket Tools est remplacé, et non laissé à côté du nouveau.
+      - name: Passage de Pocket Tools à Pocket Launcher
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cle = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
+          $menu = [Environment]::GetFolderPath('Programs')
+          $bureau = [Environment]::GetFolderPath('Desktop')
+          Invoke-WebRequest 'https://github.com/Zyko0w/pocket-tools/releases/download/v0.1.0/PocketTools_0.1.0_x64-setup.exe' -OutFile ancien.exe
+          Start-Process ./ancien.exe -ArgumentList '/S' -Wait
+          if (-not (Test-Path "$cle\Pocket Tools")) { throw "l'ancienne version ne s'est pas installée" }
+          $avait = Test-Path "$bureau\Pocket Tools.lnk"
+          $neuf = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Start-Process $neuf.FullName -ArgumentList '/S', '/UPDATE' -Wait
+          # Le désinstallateur finit son travail depuis une copie.
+          foreach ($i in 1..30) { if (-not (Test-Path "$cle\Pocket Tools")) { break }; Start-Sleep 1 }
+          if (Test-Path "$cle\Pocket Tools") { throw 'Pocket Tools est encore déclaré' }
+          if (Test-Path "$env:LOCALAPPDATA\Pocket Tools\pocket-tools.exe") { throw 'Pocket Tools est encore là' }
+          if (Test-Path "$menu\Pocket Tools.lnk") { throw 'ancien raccourci encore là' }
+          if (-not (Test-Path "$env:LOCALAPPDATA\Pocket Launcher\pocket-launcher.exe")) { throw 'Pocket Launcher absent' }
+          if (-not (Test-Path "$menu\Pocket Launcher.lnk")) { throw 'raccourci absent du menu Démarrer' }
+          if ($avait -and -not (Test-Path "$bureau\Pocket Launcher.lnk")) { throw 'raccourci absent du bureau' }
+          'Remplacement réussi.'
       # Sur un vrai Windows : le launcher installe, retrouve et met à jour les logiciels du catalogue.
       - name: Essai d'installation
         run: cargo test --locked -- --ignored --nocapture
         working-directory: src-tauri
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: PocketTools-Windows
+          name: PocketLauncher-Windows
           path: src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
 
@@ -87,7 +110,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: PocketTools-Windows
+          name: PocketLauncher-Windows
           path: recu
       - name: Faut-il publier ?
         id: version

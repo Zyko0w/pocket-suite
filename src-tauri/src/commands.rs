@@ -49,7 +49,7 @@ async fn unless_cancelled<T>(
 pub fn client() -> Result<reqwest::Client> {
     Ok(reqwest::Client::builder()
         .https_only(true)
-        .user_agent("PocketTools")
+        .user_agent("PocketLauncher")
         .connect_timeout(Duration::from_secs(15))
         .read_timeout(Duration::from_secs(60))
         .build()?)

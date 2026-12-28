@@ -6,7 +6,7 @@
 set -euo pipefail
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml | head -1)
 tag="v$version"
-exe="sortie/PocketTools_${version}_x64-setup.exe"
+exe="sortie/PocketLauncher_${version}_x64-setup.exe"
 
 case "$1" in
 verifier)
@@ -31,7 +31,7 @@ publier)
   jq -n --arg v "$version" --arg n "$notes" --arg d "$(date -u +%FT%TZ)" --arg u "$url" \
     --arg s "$(cat "$exe.sig")" '{
       version: $v, notes: $n, pub_date: $d,
-      platforms: {"windows-x86_64": {signature: $s, url: "\($u)/PocketTools_\($v)_x64-setup.exe"}}
+      platforms: {"windows-x86_64": {signature: $s, url: "\($u)/PocketLauncher_\($v)_x64-setup.exe"}}
     }' > sortie/latest.json
-  gh release create "$tag" --target "$GITHUB_SHA" --title "Pocket Tools $version" --notes "$notes" sortie/* ;;
+  gh release create "$tag" --target "$GITHUB_SHA" --title "Pocket Launcher $version" --notes "$notes" sortie/* ;;
 esac

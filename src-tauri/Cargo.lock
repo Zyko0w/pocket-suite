@@ -2531,7 +2531,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pocket-tools"
+name = "pocket-launcher"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
