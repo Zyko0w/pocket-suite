@@ -47,7 +47,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
-            app.manage(commands::Tools::new()?);
+            app.manage(commands::Launcher::new()?);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

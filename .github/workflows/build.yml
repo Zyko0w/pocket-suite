@@ -48,7 +48,7 @@ jobs:
       - name: Installateur
         run: npx tauri build -- --locked
         env:
-          POCKETTOOLS_UPDATE_PUBKEY: ${{ vars.POCKETTOOLS_UPDATE_PUBKEY }}
+          POCKETLAUNCHER_UPDATE_PUBKEY: ${{ vars.POCKETLAUNCHER_UPDATE_PUBKEY }}
       # L'ancien Pocket Tools est remplacé, et non laissé à côté du nouveau.
       - name: Passage de Pocket Tools à Pocket Launcher
         shell: pwsh
@@ -155,7 +155,7 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          UPDATE_PUBKEY: ${{ vars.POCKETTOOLS_UPDATE_PUBKEY }}
+          UPDATE_PUBKEY: ${{ vars.POCKETLAUNCHER_UPDATE_PUBKEY }}
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_CERT: ${{ vars.ANDROID_CERT }}

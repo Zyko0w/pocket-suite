@@ -16,7 +16,7 @@ Elle prouve qu'une mise à jour vient de vous. **Perdue, elle empêche toute mis
 | --- | --- | --- |
 | Secrets | `TAURI_SIGNING_PRIVATE_KEY` | clé privée créée par `npx tauri signer generate` |
 | Secrets | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | son mot de passe |
-| Variables | `POCKETTOOLS_UPDATE_PUBKEY` | clé publique (`.pub`) |
+| Variables | `POCKETLAUNCHER_UPDATE_PUBKEY` | clé publique (`.pub`) |
 
 Le numéro de version est signé avec l'installateur, et le launcher le vérifie : pour signer à la main, ajoutez `--app-version` à `tauri signer sign`.
 
@@ -28,7 +28,7 @@ Recopiez l'empreinte de Torrent et de Calendar dans `android/app/src/main/java/a
 
 ## L'ancien nom
 
-Pocket Launcher s'appelait Pocket Tools jusqu'à la 0.1.0. Ne renommez pas ce qui sert à retrouver l'existant : l'identifiant `app.pocket.tools`, la variable `POCKETTOOLS_UPDATE_PUBKEY` et le dossier de la clé. `src-tauri/installateur.nsh` retire l'ancien logiciel à la mise à jour.
+Pocket Launcher s'appelait Pocket Tools jusqu'à la 0.1.0. L'ancien nom ne reste que là où il sert à retrouver l'existant : `src-tauri/installateur.nsh`, qui retire l'ancien logiciel à la mise à jour, l'essai de ce passage dans `build.yml`, et le dossier de la clé (`.tauri/pocket-tools`), que `scripts/cle.ps1` continue d'utiliser s'il existe.
 
 ## Ajouter un logiciel
 

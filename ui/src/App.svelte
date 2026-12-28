@@ -5,7 +5,7 @@
   import Icon from './lib/Icon.svelte'
   import Mark from './Mark.svelte'
   import { api, type Entry, type Progress, type Release } from './lib/api'
-  import { stateOf } from './lib/tools'
+  import { stateOf } from './lib/state'
 
   let apps = $state.raw<Entry[]>([])
   const latest = new SvelteMap<string, Release>()
@@ -75,7 +75,7 @@
 <svelte:window onfocus={() => { if (!busy) void reload() }} />
 
 <aside>
-  <div class="brand"><Mark id="tools" size={30} /><span class="label">Pocket<b>.</b>Launcher</span></div>
+  <div class="brand"><Mark id="launcher" size={30} /><span class="label">Pocket<b>.</b>Launcher</span></div>
   <nav aria-label="Sections">
     <div class="group eyebrow">Bibliothèque</div>
     <button type="button" class="item" title="Logiciels" aria-current={view === 'all' ? 'page' : undefined} onclick={() => { view = 'all' }}><Icon name="squaresFour" /><span class="label">Logiciels</span><span class="count">{apps.length}</span></button>

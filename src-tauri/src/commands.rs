@@ -21,9 +21,9 @@ use crate::{
 
 const PAGE: &str = "https://github.com/Zyko0w/pocket-suite";
 /// Clé publique du launcher, fixée à la compilation. Absente : pas de mise à jour.
-const KEY: Option<&str> = option_env!("POCKETTOOLS_UPDATE_PUBKEY");
+const KEY: Option<&str> = option_env!("POCKETLAUNCHER_UPDATE_PUBKEY");
 
-pub struct Tools {
+pub struct Launcher {
     http: reqwest::Client,
     /// Compteurs déjà demandés pendant cette session.
     counts: tokio::sync::Mutex<HashMap<&'static str, u64>>,
@@ -55,7 +55,7 @@ pub fn client() -> Result<reqwest::Client> {
         .build()?)
 }
 
-impl Tools {
+impl Launcher {
     pub fn new() -> Result<Self> {
         Ok(Self {
             http: client()?,
@@ -92,18 +92,18 @@ pub fn apps() -> Vec<Entry> {
 }
 
 #[tauri::command]
-pub async fn latest(tools: State<'_, Tools>, id: String) -> Result<release::Release> {
-    release::latest(&tools.http, known(&id)?).await
+pub async fn latest(launcher: State<'_, Launcher>, id: String) -> Result<release::Release> {
+    release::latest(&launcher.http, known(&id)?).await
 }
 
 #[tauri::command]
-pub async fn downloads(tools: State<'_, Tools>, id: String) -> Result<u64> {
+pub async fn downloads(launcher: State<'_, Launcher>, id: String) -> Result<u64> {
     let app = known(&id)?;
-    let mut counts = tools.counts.lock().await;
+    let mut counts = launcher.counts.lock().await;
     if let Some(n) = counts.get(app.id) {
         return Ok(*n);
     }
-    let n = release::downloads(&tools.http, app).await?;
+    let n = release::downloads(&launcher.http, app).await?;
     counts.insert(app.id, n);
     Ok(n)
 }
@@ -120,18 +120,22 @@ struct Progress {
 
 /// Arrête le téléchargement en cours. Une installation commencée va à son terme.
 #[tauri::command]
-pub fn cancel(tools: State<'_, Tools>) {
-    tools.stop.send_replace(());
+pub fn cancel(launcher: State<'_, Launcher>) {
+    launcher.stop.send_replace(());
 }
 
 /// Installe ou met à jour. Renvoie la version en place. Message d'erreur vide : annulé.
 #[tauri::command]
-pub async fn install(handle: AppHandle, tools: State<'_, Tools>, id: String) -> Result<String> {
+pub async fn install(
+    handle: AppHandle,
+    launcher: State<'_, Launcher>,
+    id: String,
+) -> Result<String> {
     let app = known(&id)?;
-    let mut stop = tools.stop.subscribe();
-    let _one = tools.busy.lock().await;
+    let mut stop = launcher.stop.subscribe();
+    let _one = launcher.busy.lock().await;
     let before = local::installed(app);
-    let release = unless_cancelled(&mut stop, release::latest(&tools.http, app)).await?;
+    let release = unless_cancelled(&mut stop, release::latest(&launcher.http, app)).await?;
     if let Some(i) = &before {
         if !release::newer(&release.version, &i.version) {
             return Ok(i.version.clone());
@@ -155,7 +159,7 @@ pub async fn install(handle: AppHandle, tools: State<'_, Tools>, id: String) -> 
     };
     // Dix nouvelles par seconde suffisent à une barre fluide.
     let mut last = Instant::now();
-    let download = release::download(&tools.http, app, &release, |done, total| {
+    let download = release::download(&launcher.http, app, &release, |done, total| {
         if done == total || last.elapsed() > Duration::from_millis(100) {
             last = Instant::now();
             tell(done, total, false);
@@ -220,8 +224,8 @@ pub async fn self_update(handle: AppHandle) -> Result<Option<String>> {
 }
 
 #[tauri::command]
-pub async fn install_self(handle: AppHandle, tools: State<'_, Tools>) -> Result<()> {
-    let _one = tools.busy.lock().await;
+pub async fn install_self(handle: AppHandle, launcher: State<'_, Launcher>) -> Result<()> {
+    let _one = launcher.busy.lock().await;
     if let Some(u) = find_update(&handle).await? {
         u.download_and_install(|_, _| {}, || {})
             .await

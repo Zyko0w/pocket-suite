@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { counted, describe as text, newer, percent, points, stateOf } from './tools'
+import { counted, describe as text, newer, percent, points, stateOf } from './state'
 
 const entry = (installed: string | null) => ({ id: 'mail', name: 'Pocket Mail', tagline: '', repo: '', installed })
 

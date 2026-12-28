@@ -34,7 +34,7 @@ signer)
   base64 -d < "$exe.sig" | grep -aqP "\tversion:\Q$version\E(\t|$)" || { echo "La version manque dans la signature." >&2; exit 1; }
   # Identifiant de la clé, au même endroit dans la signature et dans la clé publique de l'application.
   id() { base64 -d | sed -n 2p | base64 -d | od -An -tx1 -j2 -N8; }
-  [ "$(id < "$exe.sig")" = "$(id <<< "$UPDATE_PUBKEY")" ] || { echo "La clé ne correspond pas à POCKETTOOLS_UPDATE_PUBKEY." >&2; exit 1; } ;;
+  [ "$(id < "$exe.sig")" = "$(id <<< "$UPDATE_PUBKEY")" ] || { echo "La clé ne correspond pas à POCKETLAUNCHER_UPDATE_PUBKEY." >&2; exit 1; } ;;
 
 publier)
   notes=$(awk -v v="## $version" '$0 == v {on=1; next} /^## / {on=0} on' NOUVEAUTES.md | sed '/./,$!d')

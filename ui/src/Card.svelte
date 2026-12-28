@@ -2,7 +2,7 @@
   import Icon from './lib/Icon.svelte'
   import Mark from './Mark.svelte'
   import type { Entry, Progress, Release } from './lib/api'
-  import { counted, describe, percent, points, stateOf } from './lib/tools'
+  import { counted, describe, percent, points, stateOf } from './lib/state'
 
   /** Une ligne de la liste, ou la page entière du logiciel (`full`). */
   let { app, full, release, count, work, error, locked, onshow, oninstall, oncancel, onlaunch, onuninstall, onpage }: {

@@ -3,6 +3,9 @@
 !define ANCIEN "Pocket Tools"
 
 !macro NSIS_HOOK_POSTINSTALL
+  ; Cache d'affichage laissé par l'ancien identifiant ; le launcher n'y garde aucune donnée.
+  RMDir /r "$LOCALAPPDATA\app.pocket.tools\EBWebView"
+  RMDir "$LOCALAPPDATA\app.pocket.tools"
   ReadRegStr $R0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\${ANCIEN}" "UninstallString"
   ${If} $R0 != ""
     ; Une mise à jour ne crée pas de raccourci : ceux de l'ancien nom sont repris ici.

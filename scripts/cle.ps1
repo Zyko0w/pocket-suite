@@ -2,7 +2,10 @@
 # Peut être relancé sans risque : une clé déjà créée est réutilisée, jamais remplacée.
 $ErrorActionPreference = 'Stop'
 $repo = 'Zyko0w/pocket-suite'
-$dir = Join-Path $HOME '.tauri/pocket-tools'
+$dir = Join-Path $HOME '.tauri/pocket-launcher'
+# Clé créée sous l'ancien nom : elle reste la bonne, en changer bloquerait les mises à jour.
+$ancien = Join-Path $HOME '.tauri/pocket-tools'
+if ((Test-Path $ancien) -and -not (Test-Path $dir)) { $dir = $ancien }
 
 function Verifie($quoi) { if ($LASTEXITCODE -ne 0) { throw "Echec : $quoi" } }
 function Cherche($nom, $dossiers) {
@@ -64,7 +67,7 @@ foreach ($nom in $secrets.Keys) {
     & $gh secret set $nom --repo $repo --body $secrets[$nom]
     Verifie "envoi de $nom"
 }
-& $gh variable set POCKETTOOLS_UPDATE_PUBKEY --repo $repo --body ([IO.File]::ReadAllText("$win.pub").Trim())
+& $gh variable set POCKETLAUNCHER_UPDATE_PUBKEY --repo $repo --body ([IO.File]::ReadAllText("$win.pub").Trim())
 Verifie 'envoi de la clé publique'
 & $gh workflow run build.yml --repo $repo --ref main
 Verifie 'lancement de la publication'
