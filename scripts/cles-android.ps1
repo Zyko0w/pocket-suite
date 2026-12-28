@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $apps = @(
     @{ nom = 'pocketlauncher'; depot = 'Zyko0w/pocket-tools' }
     @{ nom = 'pockettorrent'; depot = 'Zyko0w/pocket-torrent' }
-    @{ nom = 'pocketcalendar'; depot = 'Zyko0w/calendar-mmi' }
+    @{ nom = 'pocketcalendar'; depot = 'Zyko0w/pocket-calendar' }
 )
 function Verifie($quoi) { if ($LASTEXITCODE -ne 0) { throw "Echec : $quoi" } }
 function Keytool {

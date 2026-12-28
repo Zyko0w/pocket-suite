@@ -38,7 +38,7 @@ val CATALOG = listOf(
         null, Color(0xFF8B5CF6), Mark("M512 432V632M420 548L512 640L604 548"),
     ),
     Program(
-        "Pocket Calendar", "Cours, rendus et rappels, synchronisés avec le PC.", "Zyko0w/calendar-mmi", "fr.butmmi.agenda",
+        "Pocket Calendar", "Agenda et alarmes, synchronisés avec le PC.", "Zyko0w/pocket-calendar", "fr.butmmi.agenda",
         null, Color(0xFF0B8457), Mark("M412 540L486 614L620 470"),
     ),
 )
