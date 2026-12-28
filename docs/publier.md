@@ -20,6 +20,12 @@ Elle prouve qu'une mise à jour vient de vous. **Perdue, elle empêche toute mis
 
 Le numéro de version est signé avec l'installateur, et le launcher le vérifie : pour signer à la main, ajoutez `--app-version` à `tauri signer sign`.
 
+## Android
+
+L'APK sort avec la version Windows, dès que sa clé existe. `scripts/cles-android.ps1` crée les clés de Pocket Launcher, Pocket Torrent et Pocket Calendar, les donne à GitHub (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, variable `ANDROID_CERT`) et affiche leurs empreintes.
+
+Recopiez l'empreinte de Torrent et de Calendar dans `android/app/src/main/java/app/pocket/launcher/Catalog.kt` (`cert`) : tant qu'elle manque, le launcher affiche « Pas encore publié sur Android ». **Une clé perdue empêche toute mise à jour** : gardez-en une copie.
+
 ## L'ancien nom
 
 Pocket Launcher s'appelait Pocket Tools jusqu'à la 0.1.0. Ne renommez pas ce qui sert à retrouver l'existant : l'identifiant `app.pocket.tools`, la variable `POCKETTOOLS_UPDATE_PUBKEY` et le dossier de la clé. `src-tauri/installateur.nsh` retire l'ancien logiciel à la mise à jour.
@@ -29,3 +35,5 @@ Pocket Launcher s'appelait Pocket Tools jusqu'à la 0.1.0. Ne renommez pas ce qu
 Ajoutez-le dans `src-tauri/src/catalog.rs`, avec sa clé publique, et son dessin dans `ui/src/Mark.svelte`. Il doit être publié comme Pocket Mail : installateur NSIS de Tauri pour l'utilisateur courant, `latest.json` et signature dans les versions GitHub.
 
 La liste est dans le programme, donc protégée par sa signature. Le nouveau logiciel apparaît avec la mise à jour du launcher.
+
+Sur Android : `Catalog.kt` et la liste `queries` du manifeste, avec un APK et une entrée `android` (`url`, `sha256`) dans `latest.json`.

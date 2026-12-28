@@ -1,0 +1,7 @@
+<!-- Même dessin que l'icône Windows, réduit à la zone visible des icônes adaptatives. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="1024" android:viewportHeight="1024">
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.78" android:scaleY="0.78">
+        <path android:fillColor="#FFFFFF" android:pathData="M300 268H724Q772 268 772 316V548Q772 626 708 674L560 786Q512 822 464 786L316 674Q252 626 252 548V316Q252 268 300 268Z" />
+        <path android:fillColor="#D9480F" android:pathData="M418 412H470A26 26 0 0 1 496 438V490A26 26 0 0 1 470 516H418A26 26 0 0 1 392 490V438A26 26 0 0 1 418 412ZM554 412H606A26 26 0 0 1 632 438V490A26 26 0 0 1 606 516H554A26 26 0 0 1 528 490V438A26 26 0 0 1 554 412ZM418 548H470A26 26 0 0 1 496 574V626A26 26 0 0 1 470 652H418A26 26 0 0 1 392 626V574A26 26 0 0 1 418 548ZM580 548A52 52 0 1 1 580 652A52 52 0 1 1 580 548Z" />
+    </group>
+</vector>

@@ -96,9 +96,33 @@ jobs:
           tar xzf audit.tgz -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/$name/cargo-audit" audit --file src-tauri/Cargo.lock
 
+  # L'application Android, sans clé : la publication la signe.
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Tests et APK
+        working-directory: android
+        run: |
+          ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/PocketLauncher.apk"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: PocketLauncher-Android
+          path: ${{ runner.temp }}/PocketLauncher.apk
+          if-no-files-found: error
+
   # Nouveau numéro de version sur `main` : publication dans les Releases (voir docs/publier.md).
   publier:
-    needs: [windows, failles]
+    needs: [windows, failles, android]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     # Seule étape qui peut écrire dans le dépôt.
@@ -110,7 +134,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: PocketLauncher-Windows
+          pattern: PocketLauncher-*
           path: recu
       - name: Faut-il publier ?
         id: version
@@ -132,6 +156,9 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           UPDATE_PUBKEY: ${{ vars.POCKETTOOLS_UPDATE_PUBKEY }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_CERT: ${{ vars.ANDROID_CERT }}
       - name: Publier
         if: steps.version.outputs.publier
         run: .github/publier.sh publier recu

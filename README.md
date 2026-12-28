@@ -26,7 +26,7 @@
 | | | |
 | --- | --- | --- |
 | **[Pocket Mail](https://github.com/Zyko0w/pocketmail)** | Toutes vos boîtes mail au même endroit, léger et privé. | Windows, Android |
-| **[Pocket Torrent](https://github.com/Zyko0w/pocket-torrent)** | Torrents et liens directs, avec VPN intégré. | Windows |
+| **[Pocket Torrent](https://github.com/Zyko0w/pocket-torrent)** | Torrents et liens directs, avec VPN intégré. | Windows, bientôt Android |
 
 ### Un clic, et c'est installé
 
@@ -47,6 +47,8 @@ Chaque logiciel marche et se met à jour sans Pocket Launcher. Le désinstaller 
 
 Windows 10 ou 11, 64 bits.
 
+**Android** : prenez le fichier `.apk` sur la même page. Il installe et met à jour les applications Pocket du téléphone. Android 8 ou plus.
+
 ## Sécurité
 
 - **Signatures** : chaque logiciel a sa propre clé. Un fichier modifié, ancien ou qui se fait passer pour un autre est refusé, et rien n'est installé.
@@ -65,6 +67,7 @@ npm run dev           # interface seule, données fictives : http://localhost:14
 npm run tauri dev     # application
 npm test && npm run check
 cd src-tauri && cargo test
+cd android && ./gradlew assembleRelease   # application Android
 ```
 
 [Publier une version ou ajouter un logiciel](docs/publier.md)
