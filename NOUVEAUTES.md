@@ -3,6 +3,7 @@
 ## À venir
 
 - Pocket Launcher sur Android : installe et met à jour les applications Pocket du téléphone.
+- Nouvelle interface, dans le style de Pocket Torrent : barre latérale, page par logiciel, compteurs et mises à jour réunies.
 
 ## 0.1.0
 

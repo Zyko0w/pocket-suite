@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.semantics.Role
@@ -86,6 +87,9 @@ private val Light = Palette(
     Color(0xFF111118), Color(0xFF5B5B6A), Color(0xFF6F6F7D), Color(0xFFC2410C), Color(0xFF9A3412), Color(0x17C2410C),
     Color(0xFF13703A), Color(0xFF8A5300), Color(0xFFB91C1C), Color(0x14DC2626),
 )
+/** Même palette, à la couleur d'une application. */
+fun Palette.tinted(color: Color) = Palette(dark, bg, surface, raised, high, line, border, strong, text, muted, dim, color, lerp(color, text, .42f), color.copy(alpha = .15f), ok, warn, bad, badSoft)
+
 val LocalPalette = staticCompositionLocalOf { Dark }
 val c: Palette @Composable get() = LocalPalette.current
 

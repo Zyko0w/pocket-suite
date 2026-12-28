@@ -26,6 +26,11 @@
   --shadow: 0 12px 32px rgb(20 20 40 / 0.16);
 }
 
+/* Chaque logiciel garde sa couleur ; les teintes dérivées suivent le thème. */
+.mail, .torrent { --accent-text: color-mix(in oklab, var(--accent) 58%, var(--text)); --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); --accent-line: color-mix(in srgb, var(--accent) 50%, transparent); }
+.mail { --accent: #2f6af5; --accent-hover: #2457d6; }
+.torrent { --accent: #7c4df0; --accent-hover: #6a3bdb; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #app { height: 100%; }
 html { overscroll-behavior: none; }
@@ -42,6 +47,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .eyebrow { font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; }
+
+.crumbs { display: flex; gap: 8px; color: var(--text-dim); }
+.crumbs span:last-child { color: var(--accent-text); }
 .mono { font-family: var(--mono); font-size: 12.5px; }
 .muted { color: var(--text-muted); }
 .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); }
@@ -50,6 +58,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .dot.bad { background: var(--danger); }
 .spin { animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 15px; border: 1px solid transparent; border-radius: var(--radius); background: transparent; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }

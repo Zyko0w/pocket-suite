@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/banniere.jpg" alt="Pocket Launcher sur Windows">
+  <img src="docs/images/banniere.jpg" alt="Pocket Launcher sur Windows et Android">
 </p>
 
 ## Les logiciels

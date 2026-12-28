@@ -47,7 +47,9 @@ class State(private val context: Context, private val source: Source = Source(),
     /** Android demande une autorisation avant la première installation. */
     var needsPermission by mutableStateOf(false)
     private var job: Job? = null
-    private var checked = 0L
+    /** Dernière vérification réussie, en millisecondes. */
+    var checked by mutableStateOf(0L)
+        private set
 
     fun status(p: Program): Status {
         val here = installed[p.id] ?: return Status.Absent
