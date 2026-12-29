@@ -337,11 +337,13 @@ private fun Error(s: State, p: Program) {
 /** La même poche pour toutes les applications ; seul le dessin du milieu change. */
 @Composable
 fun Logo(m: Mark, color: Color, size: Dp) {
-    val paths = remember(m) { listOf(POCKET, m.stroke, m.fill, m.seam).map { PathParser().parsePathString(it).toPath() } }
+    val paths = remember(m) { listOf(POCKET, m.stroke, m.fill, m.seam, m.rings).map { PathParser().parsePathString(it).toPath() } }
     Canvas(Modifier.size(size)) {
         drawRoundRect(color, cornerRadius = CornerRadius(this.size.width * .2266f))
         scale(this.size.width / 1024f, Offset.Zero) {
             drawPath(paths[0], Color.White)
+            drawPath(paths[4], color, style = Stroke(92f, cap = StrokeCap.Round))
+            drawPath(paths[4], Color.White, style = Stroke(44f, cap = StrokeCap.Round))
             drawPath(paths[3], color, .55f, Stroke(18f, cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(34f, 30f))))
             drawPath(paths[1], color, style = Stroke(68f, cap = StrokeCap.Round, join = StrokeJoin.Round))
             drawPath(paths[2], color)

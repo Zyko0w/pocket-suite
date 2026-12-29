@@ -18,7 +18,7 @@ class Program(
     val mark: Mark,
 )
 
-class Mark(val stroke: String = "", val fill: String = "", val seam: String = "M308 352H716")
+class Mark(val stroke: String = "", val fill: String = "", val seam: String = "M308 352H716", val rings: String = "")
 
 const val POCKET = "M300 268H724Q772 268 772 316V548Q772 626 708 674L560 786Q512 822 464 786L316 674Q252 626 252 548V316Q252 268 300 268Z"
 
@@ -35,10 +35,11 @@ val CATALOG = listOf(
     ),
     Program(
         "Pocket Torrent", "Torrents et liens magnet, rapide et sans publicité.", "Zyko0w/pocket-torrent", "app.pocket.torrent",
-        null, Color(0xFF8B5CF6), Mark("M512 432V632M420 548L512 640L604 548"),
+        "930f94493783a87c0f4ec74a528984e86d620c058f40b8b121f2056ea229d206", Color(0xFF8B5CF6), Mark("M512 432V632M420 548L512 640L604 548"),
     ),
     Program(
         "Pocket Calendar", "Agenda et alarmes, synchronisés avec le PC.", "Zyko0w/pocket-calendar", "fr.butmmi.agenda",
-        null, Color(0xFF0B8457), Mark("M412 540L486 614L620 470"),
+        "b6b156295f48092cc4d37c8b3d2c1c06ae58f566c561db9db412736782d52476", Color(0xFF0B8457),
+        Mark("M412 564L486 638L616 504", seam = "M308 408H716", rings = "M396 232V312M628 232V312"),
     ),
 )

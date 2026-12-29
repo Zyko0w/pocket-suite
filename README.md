@@ -26,7 +26,8 @@
 | | | |
 | --- | --- | --- |
 | **[Pocket Mail](https://github.com/Zyko0w/pocketmail)** | Toutes vos boîtes mail au même endroit, léger et privé. | Windows, Android |
-| **[Pocket Torrent](https://github.com/Zyko0w/pocket-torrent)** | Torrents et liens directs, avec VPN intégré. | Windows, bientôt Android |
+| **[Pocket Torrent](https://github.com/Zyko0w/pocket-torrent)** | Torrents et liens directs, avec VPN intégré. | Windows, Android |
+| **[Pocket Calendar](https://github.com/Zyko0w/pocket-calendar)** | Agenda et alarmes, sur PC et téléphone. | Windows, Android |
 
 ### Un clic, et c'est installé
 

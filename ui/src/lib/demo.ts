@@ -10,11 +10,13 @@ export function installDemo (): void {
   const q = new URLSearchParams(location.search)
   const apps: Entry[] = [
     { id: 'mail', name: 'Pocket Mail', tagline: 'Toutes vos boîtes mail au même endroit, léger et privé.', repo: 'Zyko0w/pocketmail', installed: q.has('vide') ? null : '0.3.0' },
-    { id: 'torrent', name: 'Pocket Torrent', tagline: 'Torrents et liens directs, avec VPN intégré.', repo: 'Zyko0w/pocket-torrent', installed: q.has('complet') ? '0.6.1' : null }
+    { id: 'torrent', name: 'Pocket Torrent', tagline: 'Torrents et liens directs, avec VPN intégré.', repo: 'Zyko0w/pocket-torrent', installed: q.has('complet') ? '0.6.1' : null },
+    { id: 'calendar', name: 'Pocket Calendar', tagline: 'Agenda et alarmes, sur PC et téléphone.', repo: 'Zyko0w/pocket-calendar', installed: q.has('complet') ? '1.0.0' : null }
   ]
   const latest: Record<string, Release> = {
     mail: { version: '0.3.1', notes: '- Audit de sécurité : sept défauts corrigés.\n- Mises à jour mieux protégées.' },
-    torrent: { version: '0.6.1', notes: '- Le code et les versions sont réunis dans un seul dépôt.' }
+    torrent: { version: '0.6.1', notes: '- Le code et les versions sont réunis dans un seul dépôt.' },
+    calendar: { version: '1.0.0', notes: '- Première version publiée, pour Windows et Android.' }
   }
   let stopped = false
   mockIPC(async (cmd, args) => {

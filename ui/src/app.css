@@ -1,5 +1,5 @@
 /* Style commun aux logiciels Pocket : aplats, filets fins, titres en Archivo Black, texte en Inter.
-   Pocket Mail est bleu, Pocket Torrent violet, Pocket Launcher orange. */
+   Pocket Mail est bleu, Pocket Torrent violet, Pocket Calendar vert, Pocket Launcher orange. */
 :root {
   color-scheme: dark;
   --bg: #050507; --surface: #0c0c10; --surface-2: #15151b; --surface-3: #1e1e26; --input: #09090d;
@@ -27,9 +27,10 @@
 }
 
 /* Chaque logiciel garde sa couleur ; les teintes dérivées suivent le thème. */
-.mail, .torrent { --accent-text: color-mix(in oklab, var(--accent) 58%, var(--text)); --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); --accent-line: color-mix(in srgb, var(--accent) 50%, transparent); }
+.mail, .torrent, .calendar { --accent-text: color-mix(in oklab, var(--accent) 58%, var(--text)); --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); --accent-line: color-mix(in srgb, var(--accent) 50%, transparent); }
 .mail { --accent: #2f6af5; --accent-hover: #2457d6; }
 .torrent { --accent: #7c4df0; --accent-hover: #6a3bdb; }
+.calendar { --accent: #0b8457; --accent-hover: #096c47; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #app { height: 100%; }
