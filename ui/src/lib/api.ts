@@ -14,6 +14,7 @@ export const api = {
   launch: (id: string) => invoke('launch', { id }),
   uninstall: (id: string) => invoke('uninstall', { id }),
   page: (id: string | null) => invoke('page', { id }),
+  version: () => invoke<string>('version'),
   selfUpdate: () => invoke<string | null>('self_update'),
   installSelf: () => invoke('install_self')
 }

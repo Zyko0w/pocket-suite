@@ -59,6 +59,7 @@ fn main() {
             commands::launch,
             commands::uninstall,
             commands::page,
+            commands::version,
             commands::self_update,
             commands::install_self,
         ])

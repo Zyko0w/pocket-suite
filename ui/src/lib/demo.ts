@@ -39,6 +39,7 @@ export function installDemo (): void {
       return app.installed
     }
     if (cmd === 'cancel') { stopped = true; return null }
+    if (cmd === 'version') return '0.3.0'
     if (cmd === 'self_update') return q.has('maj') ? '0.2.0' : null
     return null
   }, { shouldMockEvents: true })

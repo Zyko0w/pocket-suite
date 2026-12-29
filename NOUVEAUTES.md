@@ -1,5 +1,9 @@
 # Nouveautés
 
+## 0.3.1
+
+- Windows : la version du launcher est affichée sous son nom.
+
 ## 0.3.0
 
 - Pocket Calendar rejoint le launcher, sur Windows et sur Android.

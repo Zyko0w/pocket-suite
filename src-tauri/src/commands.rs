@@ -218,6 +218,12 @@ async fn find_update(handle: &AppHandle) -> Result<Option<tauri_plugin_updater::
         .map_err(failed)
 }
 
+/// Version du launcher en cours d'exécution.
+#[tauri::command]
+pub fn version() -> &'static str {
+    env!("CARGO_PKG_VERSION")
+}
+
 #[tauri::command]
 pub async fn self_update(handle: AppHandle) -> Result<Option<String>> {
     Ok(find_update(&handle).await?.map(|u| u.version))

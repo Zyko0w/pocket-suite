@@ -15,6 +15,7 @@
   let offline = $state('')
   let checking = $state(false)
   let checked = $state('')
+  let version = $state('')
   let self = $state<string | null>(null)
   let updating = $state(false)
   /** 'all', 'late' ou l'identifiant d'un logiciel. */
@@ -69,13 +70,14 @@
 
   void listen<Progress>('progress', (e) => { if (progress.has(e.payload.id)) progress.set(e.payload.id, e.payload) })
   void check()
+  api.version().then((v) => { version = v }, () => {})
   api.selfUpdate().then((v) => { self = v }, () => {})
 </script>
 
 <svelte:window onfocus={() => { if (!busy) void reload() }} />
 
 <aside>
-  <div class="brand"><Mark id="launcher" size={30} /><span class="label">Pocket<b>.</b>Launcher</span></div>
+  <div class="brand" title={version && `Pocket Launcher ${version}`}><Mark id="launcher" size={30} /><span class="label">Pocket<b>.</b>Launcher{#if version}<small>v{version}</small>{/if}</span></div>
   <nav aria-label="Sections">
     <div class="group eyebrow">Bibliothèque</div>
     <button type="button" class="item" title="Logiciels" aria-current={view === 'all' ? 'page' : undefined} onclick={() => { view = 'all' }}><Icon name="squaresFour" /><span class="label">Logiciels</span><span class="count">{apps.length}</span></button>
@@ -139,6 +141,7 @@
   :global(#app) { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
   aside { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--border); background: var(--surface); }
   .brand { display: flex; align-items: center; gap: 11px; height: 64px; padding: 0 18px; border-bottom: 1px solid var(--border); font: 400 14px/1 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
+  .brand small { display: block; margin-top: 5px; color: var(--text-dim); font: 500 11px/1 var(--mono); letter-spacing: 0; text-transform: none; }
   .brand b { color: var(--accent-text); font-weight: 400; }
   nav { flex: 1; min-height: 0; padding: 10px; overflow-y: auto; }
   .group { padding: 14px 10px 6px; color: var(--text-dim); font-size: 10px; }
